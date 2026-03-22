@@ -1,0 +1,480 @@
+// ============================================================================
+// Styles des modales et formulaires modernes
+// ============================================================================
+
+@import '../base/variables';
+@import '../base/mixins';
+
+// Modal/Dialog
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: $z-modal;
+  opacity: 0;
+  visibility: hidden;
+  @include transition();
+  padding: $spacing-md;
+  
+  &.is-open {
+    opacity: 1;
+    visibility: visible;
+  }
+  
+  .modal__content {
+    background-color: $color-white;
+    border-radius: $radius-lg;
+    max-width: 600px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: $shadow-xl;
+    animation: modal-slide-up 300ms ease-out;
+    
+    @keyframes modal-slide-up {
+      from {
+        transform: translateY(20px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+  }
+  
+  .modal__header {
+    padding: $spacing-lg;
+    border-bottom: $border-width solid $border-color;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    
+    h2 {
+      margin: 0;
+    }
+  }
+  
+  .modal__close {
+    background: none;
+    border: none;
+    font-size: $font-size-2xl;
+    cursor: pointer;
+    color: $color-gray;
+    @include transition();
+    width: 40px;
+    height: 40px;
+    @include flex-center;
+    
+    &:hover {
+      color: $color-dark;
+    }
+  }
+  
+  .modal__body {
+    padding: $spacing-lg;
+  }
+  
+  .modal__footer {
+    padding: $spacing-lg;
+    border-top: $border-width solid $border-color;
+    display: flex;
+    gap: $spacing-md;
+    justify-content: flex-end;
+  }
+}
+
+// Formulaires
+.form-group {
+  margin-bottom: $spacing-lg;
+  
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.form-label {
+  display: block;
+  margin-bottom: $spacing-sm;
+  font-weight: $font-weight-semibold;
+  color: $color-dark;
+  font-size: $font-size-sm;
+}
+
+.form-control {
+  width: 100%;
+  padding: $spacing-md;
+  border: $border-width solid $border-color;
+  border-radius: $radius-md;
+  font-size: $font-size-base;
+  font-family: inherit;
+  @include transition();
+  background-color: $color-white;
+  
+  &:focus {
+    outline: none;
+    border-color: $color-primary;
+    box-shadow: 0 0 0 3px rgba($color-primary, 0.1);
+  }
+  
+  &:disabled {
+    background-color: $color-very-light-gray;
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+  
+  &.is-error {
+    border-color: $color-danger;
+    
+    &:focus {
+      box-shadow: 0 0 0 3px rgba($color-danger, 0.1);
+    }
+  }
+}
+
+textarea.form-control {
+  resize: vertical;
+  min-height: 120px;
+  font-family: inherit;
+}
+
+// Select personnalisé
+select.form-control {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right $spacing-md center;
+  background-size: 20px;
+  padding-right: $spacing-xl;
+}
+
+// Checkbox et radio
+.form-check {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  margin-bottom: $spacing-md;
+  cursor: pointer;
+  
+  input {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: $color-primary;
+  }
+  
+  label {
+    cursor: pointer;
+    margin-bottom: 0;
+    flex: 1;
+  }
+}
+
+// Erreurs de formulaire
+.form-error {
+  color: $color-danger;
+  font-size: $font-size-sm;
+  margin-top: $spacing-sm;
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
+.form-success {
+  color: $color-success;
+}
+
+// Messages d'alerte/notification
+.alert {
+  padding: $spacing-md $spacing-lg;
+  border-radius: $radius-md;
+  margin-bottom: $spacing-lg;
+  display: flex;
+  gap: $spacing-md;
+  align-items: flex-start;
+  
+  &__icon {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  &__content {
+    flex: 1;
+  }
+  
+  &__close {
+    flex-shrink: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    @include transition();
+    
+    &:hover {
+      opacity: 0.7;
+    }
+  }
+}
+
+.alert--success {
+  background-color: rgba($color-success, 0.1);
+  color: $color-success;
+  border: $border-width solid rgba($color-success, 0.3);
+}
+
+.alert--error {
+  background-color: rgba($color-danger, 0.1);
+  color: $color-danger;
+  border: $border-width solid rgba($color-danger, 0.3);
+}
+
+.alert--warning {
+  background-color: rgba($color-warning, 0.1);
+  color: darken($color-warning, 20%);
+  border: $border-width solid rgba($color-warning, 0.3);
+}
+
+.alert--info {
+  background-color: rgba($color-secondary, 0.1);
+  color: $color-secondary;
+  border: $border-width solid rgba($color-secondary, 0.3);
+}
+
+// Spinner/Loading
+.spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba($color-primary, 0.2);
+  border-top-color: $color-primary;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// Tabs
+.tabs {
+  display: flex;
+  gap: $spacing-md;
+  border-bottom: $border-width solid $border-color;
+  margin-bottom: $spacing-lg;
+  overflow-x: auto;
+  
+  .tab-button {
+    padding: $spacing-md $spacing-lg;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-weight: $font-weight-semibold;
+    color: $color-gray;
+    @include transition();
+    border-bottom: 3px solid transparent;
+    margin-bottom: -$border-width;
+    white-space: nowrap;
+    
+    &:hover {
+      color: $color-dark;
+    }
+    
+    &.is-active {
+      color: $color-primary;
+      border-bottom-color: $color-primary;
+    }
+  }
+}
+
+.tab-content {
+  display: none;
+  animation: fade-in 250ms ease-in-out;
+  
+  &.is-active {
+    display: block;
+  }
+}
+
+// Accordéon
+.accordion {
+  border: $border-width solid $border-color;
+  border-radius: $radius-md;
+  overflow: hidden;
+}
+
+.accordion-item {
+  border-bottom: $border-width solid $border-color;
+  
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.accordion-header {
+  padding: $spacing-lg;
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  @include transition();
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: $font-weight-semibold;
+  color: $color-dark;
+  
+  &:hover {
+    background-color: $color-very-light-gray;
+  }
+  
+  .accordion-icon {
+    width: 24px;
+    height: 24px;
+    @include flex-center;
+    @include transition();
+  }
+  
+  &.is-active .accordion-icon {
+    transform: rotate(180deg);
+  }
+}
+
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  @include transition(max-height);
+  
+  &.is-active {
+    max-height: 1000px;
+  }
+}
+
+.accordion-body {
+  padding: $spacing-lg;
+  color: $color-gray;
+}
+
+// Pagination
+.pagination {
+  display: flex;
+  gap: $spacing-sm;
+  justify-content: center;
+  margin-top: $spacing-xl;
+  flex-wrap: wrap;
+  
+  a, button {
+    padding: $spacing-sm $spacing-md;
+    border: $border-width solid $border-color;
+    border-radius: $radius-md;
+    background: none;
+    cursor: pointer;
+    color: $color-primary;
+    @include transition();
+    font-weight: $font-weight-semibold;
+    
+    &:hover {
+      background-color: $color-primary-light;
+      border-color: $color-primary;
+    }
+    
+    &.active {
+      background-color: $color-primary;
+      color: $color-white;
+      border-color: $color-primary;
+    }
+    
+    &:disabled, &.disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+}
+
+// Rating
+.rating {
+  display: flex;
+  gap: $spacing-sm;
+  
+  .star {
+    cursor: pointer;
+    font-size: $font-size-xl;
+    color: $color-light-gray;
+    @include transition();
+    
+    &:hover, &.active {
+      color: $color-warning;
+    }
+  }
+}
+
+// Badge
+.badge {
+  display: inline-block;
+  padding: $spacing-xs $spacing-sm;
+  border-radius: $radius-full;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  background-color: $color-primary-light;
+  color: $color-primary;
+  
+  &--success {
+    background-color: rgba($color-success, 0.1);
+    color: $color-success;
+  }
+  
+  &--danger {
+    background-color: rgba($color-danger, 0.1);
+    color: $color-danger;
+  }
+  
+  &--warning {
+    background-color: rgba($color-warning, 0.1);
+    color: darken($color-warning, 20%);
+  }
+}
+
+// Tooltip
+.tooltip {
+  position: relative;
+  
+  [data-tooltip] {
+    position: relative;
+    
+    &::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: $color-dark;
+      color: $color-white;
+      padding: $spacing-sm $spacing-md;
+      border-radius: $radius-md;
+      font-size: $font-size-xs;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      @include transition();
+      margin-bottom: $spacing-sm;
+    }
+    
+    &:hover::after {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+}

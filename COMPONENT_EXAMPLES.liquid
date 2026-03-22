@@ -1,0 +1,435 @@
+<!-- ================================================================ -->
+<!-- EXEMPLES D'UTILISATION DES COMPOSANTS MODERNES -->
+<!-- Copier-coller ces sections dans vos templates Liquid Shopify -->
+<!-- ================================================================ -->
+
+<!-- SECTION 1: HERO BANNER AVEC CTA -->
+<section class="section-hero section-hero--image" style="background-image: url('{{ section.settings.hero_image | img_url }}')">
+  <div class="hero-content">
+    <h1>{{ section.settings.hero_title }}</h1>
+    <p>{{ section.settings.hero_subtitle }}</p>
+    <div class="cta-buttons">
+      {% if section.settings.hero_button_1_text %}
+      <a href="{{ section.settings.hero_button_1_link }}" class="btn btn--primary btn--lg">
+        {{ section.settings.hero_button_1_text }}
+      </a>
+      {% endif %}
+      {% if section.settings.hero_button_2_text %}
+      <a href="{{ section.settings.hero_button_2_link }}" class="btn btn--secondary btn--lg">
+        {{ section.settings.hero_button_2_text }}
+      </a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: PRODUITS EN VEDETTE -->
+<section class="section-featured-products">
+  <div class="container">
+    <div class="section-header">
+      <h2>Produits Vedettes</h2>
+      <p class="section-subtitle">Découvrez nos solutions technologiques pour l'agriculture</p>
+    </div>
+    
+    <div class="products-grid">
+      {% for product in collections.featured.products limit: 8 %}
+      <div class="product-card">
+        <div class="product-card__image">
+          <img 
+            src="{{ product.featured_image | img_url: '300x300' }}" 
+            alt="{{ product.title }}"
+            loading="lazy"
+          >
+          {% if product.compare_at_price %}
+          <span class="product-badge product-badge--sale">
+            -{{ ((product.compare_at_price - product.price) / product.compare_at_price * 100) | round }}%
+          </span>
+          {% endif %}
+        </div>
+        
+        <div class="product-card__content">
+          <p class="product-card__category">{{ product.type }}</p>
+          <h3 class="product-card__title">
+            <a href="{{ product.url }}">{{ product.title }}</a>
+          </h3>
+          
+          <div class="product-card__rating">
+            <div class="stars">
+              {% if product.metafields.reviews.rating %}
+              {% for i in (1..product.metafields.reviews.rating) %}★{% endfor %}
+              {% endif %}
+            </div>
+            <span class="rating-count">({{ product.metafields.reviews.rating_count | default: 0 }})</span>
+          </div>
+          
+          <div class="product-card__price">
+            <span class="price-current">{{ product.price | money }}</span>
+            {% if product.compare_at_price %}
+            <span class="price-original">{{ product.compare_at_price | money }}</span>
+            {% endif %}
+          </div>
+          
+          <div class="product-card__stock">
+            {% if product.available %}
+            <span class="in-stock">✓ En stock</span>
+            {% else %}
+            <span class="out-stock">✗ Rupture</span>
+            {% endif %}
+          </div>
+          
+          <div class="product-card__actions">
+            <form method="post" action="/cart/add" class="form" style="width: 100%;">
+              <input type="hidden" name="id" value="{{ product.variants.first.id }}">
+              <button type="submit" class="btn btn--primary">
+                🛒 Ajouter au panier
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: COLLECTIONS EN VEDETTE -->
+<section class="section-featured-collections">
+  <div class="container">
+    <div class="section-header">
+      <h2>Nos Gammes de Produits</h2>
+    </div>
+    
+    <div class="collections-grid">
+      {% for collection in shop.collections limit: 6 %}
+      {% unless collection.handle == 'all' %}
+      <div class="collection-card">
+        <img 
+          src="{{ collection.image | img_url: '400x400' }}" 
+          alt="{{ collection.title }}"
+          loading="lazy"
+        >
+        <div class="collection-info">
+          <h3>{{ collection.title }}</h3>
+          <p>{{ collection.products_count }} produits</p>
+          <a href="{{ collection.url }}" class="btn btn--primary">
+            Découvrir →
+          </a>
+        </div>
+      </div>
+      {% endunless %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: FONCTIONNALITÉS PRINCIPALES -->
+<section class="section-features">
+  <div class="container">
+    <div class="section-header">
+      <h2>Pourquoi Nous Choisir ?</h2>
+    </div>
+    
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">📡</div>
+        <h3>Technologie IoT Avancée</h3>
+        <p>Systèmes connectés pour l'agriculture du futur</p>
+      </div>
+      
+      <div class="feature-card">
+        <div class="feature-icon">🛡️</div>
+        <h3>Durabilité Professionnelle</h3>
+        <p>Équipements robustes conçus pour les champs</p>
+      </div>
+      
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Données en Temps Réel</h3>
+        <p>Analyse complète de vos exploitations</p>
+      </div>
+      
+      <div class="feature-card">
+        <div class="feature-icon">🌱</div>
+        <h3>Durabilité Environnementale</h3>
+        <p>Solutions écologiques pour les agriculteurs modernes</p>
+      </div>
+      
+      <div class="feature-card">
+        <div class="feature-icon">🚀</div>
+        <h3>Support Expert</h3>
+        <p>Équipe dédiée à votre succès</p>
+      </div>
+      
+      <div class="feature-card">
+        <div class="feature-icon">💰</div>
+        <h3>ROI Rapide</h3>
+        <p>Optimisez vos rendements rapidement</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: APPEL À L'ACTION -->
+<section class="section-cta">
+  <div class="container">
+    <h2>Prêt à Transformer Votre Exploitation ?</h2>
+    <p>Contactez nos experts pour une consultation gratuite</p>
+    <a href="/contact" class="btn btn--primary btn--lg">
+      Demander un Devis Gratuit
+    </a>
+  </div>
+</section>
+
+<!-- SECTION 6: TÉMOIGNAGES CLIENTS -->
+<section class="section-testimonials">
+  <div class="container">
+    <div class="section-header">
+      <h2>Ce Que Disent Nos Clients</h2>
+    </div>
+    
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">
+          Les solutions IoT de cette entreprise ont augmenté mon rendement de 35%. 
+          Un investissement qui s'est payé en moins d'une saison.
+        </p>
+        <div class="testimonial-author">
+          <img src="https://via.placeholder.com/50" class="author-avatar" alt="Jean Dupont">
+          <div class="author-info">
+            <div class="author-name">Jean Dupont</div>
+            <div class="author-role">Agriculteur, Hauts-de-France</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">
+          Support technique exceptionnellement réactif. Ils comprennent vraiment 
+          les besoins des agriculteurs. Hautement recommandé !
+        </p>
+        <div class="testimonial-author">
+          <img src="https://via.placeholder.com/50" class="author-avatar" alt="Marie Leclerc">
+          <div class="author-info">
+            <div class="author-name">Marie Leclerc</div>
+            <div class="author-role">Directrice Exploitation, Alsace</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">
+          La plateforme de données est intuitive et puissante. Enfin une solution 
+          spécialisée pour l'agriculture moderne.
+        </p>
+        <div class="testimonial-author">
+          <img src="https://via.placeholder.com/50" class="author-avatar" alt="Pierre Bernard">
+          <div class="author-info">
+            <div class="author-name">Pierre Bernard</div>
+            <div class="author-role">Agritechnicien, Normandie</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 7: PAGE PRODUIT COMPLÈTE -->
+<div class="template-product">
+  <div class="container">
+    <div class="product-layout">
+      
+      <!-- Galerie -->
+      <div class="product-gallery">
+        <div class="main-image">
+          <img id="mainImage" src="{{ product.featured_image | img_url: '600x600' }}" alt="{{ product.title }}">
+        </div>
+        <div class="thumbnail-images">
+          {% for image in product.images limit: 5 %}
+          <div class="thumbnail" onclick="document.getElementById('mainImage').src = this.style.backgroundImage.replace(/url\(\"?/, '').replace(/\"?\)/, '')">
+            <img 
+              loading="lazy"
+              src="{{ image | img_url: '100x100' }}" 
+              alt="Image {{ forloop.index }}"
+            >
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      
+      <!-- Infos produit -->
+      <div class="product-info">
+        <div class="product-header">
+          <p class="product-category">{{ product.type }}</p>
+          <h1>{{ product.title }}</h1>
+          <div class="product-rating">
+            <div class="stars">★★★★★</div>
+            <a href="#reviews" class="reviews-link">42 avis</a>
+          </div>
+          <p class="sku">SKU: {{ product.selected_or_first_available_variant.sku }}</p>
+        </div>
+        
+        <div class="product-pricing">
+          <div class="price">
+            <span class="current-price">{{ product.price | money }}</span>
+            {% if product.compare_at_price %}
+            <span class="original-price">{{ product.compare_at_price | money }}</span>
+            <span class="discount">
+              Économisez {{ product.compare_at_price | minus: product.price | money }}
+            </span>
+            {% endif %}
+          </div>
+          <div class="stock-info in-stock">
+            ✓ {{ product.available | default: 'En stock' }}
+          </div>
+        </div>
+        
+        <!-- Variantes -->
+        {% for option in product.options_with_values %}
+        <div class="product-variants">
+          <div class="variant-group">
+            <label class="variant-label">{{ option.name }}</label>
+            <div class="variant-options">
+              {% for value in option.values %}
+              <button class="variant-option">{{ value }}</button>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+        
+        <!-- Actions -->
+        <form method="post" action="/cart/add" class="form">
+          <div class="product-actions">
+            <div class="quantity-selector">
+              <button type="button" class="qty-btn qty-btn--minus">−</button>
+              <input type="number" name="quantity" value="1" min="1" class="qty-input">
+              <button type="button" class="qty-btn qty-btn--plus">+</button>
+            </div>
+            <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+            <button type="submit" class="btn btn--primary">🛒 Ajouter au panier</button>
+            <button type="button" class="btn btn--ghost wishlist-btn">♡</button>
+          </div>
+        </form>
+        
+        <!-- Description courte -->
+        <div class="product-description">
+          {{ product.description | strip_html | truncatewords: 30 }}
+          <a href="#description">Voir la description complète →</a>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Tabs -->
+    <div class="product-tabs">
+      <div class="tabs">
+        <button class="tab-button is-active" data-tab="description">Description</button>
+        <button class="tab-button" data-tab="specs">Spécifications</button>
+        <button class="tab-button" data-tab="reviews">Avis (42)</button>
+      </div>
+      
+      <div id="description" class="tab-content is-active">
+        <h3>Description Détaillée</h3>
+        {{ product.description }}
+      </div>
+      
+      <div id="specs" class="tab-content">
+        <h3>Spécifications Techniques</h3>
+        <ul>
+          <li><strong>Précision GPS :</strong> ±5cm</li>
+          <li><strong>Batterie :</strong> 8-12 heures</li>
+          <li><strong>Couverture :</strong> 100+ hectares/jour</li>
+          <li><strong>Connectivité :</strong> 4G LTE</li>
+        </ul>
+      </div>
+      
+      <div id="reviews" class="tab-content">
+        <h3>Avis Clients</h3>
+        <div class="reviews-list">
+          <div class="review-item">
+            <div class="review-header">
+              <div class="reviewer-info">
+                <div class="reviewer-name">Jean Martin</div>
+                <div class="review-date">Il y a 2 semaines</div>
+              </div>
+              <span class="review-verified">✓ Achat vérifié</span>
+            </div>
+            <div class="review-rating">★★★★★</div>
+            <p class="review-text">
+              Produit de très bonne qualité. Délivraison rapide et bien emballée. 
+              Je recommande sans hésiter.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 8: FORMULAIRE CONTACT -->
+<section class="section" style="max-width: 600px; margin: 60px auto;">
+  <h2 style="text-align: center; margin-bottom: 40px;">Contactez-Nous</h2>
+  
+  <form class="form" method="post" action="/contact">
+    <div class="form-group">
+      <label class="form-label">Nom complet *</label>
+      <input type="text" name="contact[name]" class="form-control" required>
+    </div>
+    
+    <div class="form-group">
+      <label class="form-label">Email *</label>
+      <input type="email" name="contact[email]" class="form-control" required>
+    </div>
+    
+    <div class="form-group">
+      <label class="form-label">Téléphone</label>
+      <input type="tel" name="contact[phone]" class="form-control">
+    </div>
+    
+    <div class="form-group">
+      <label class="form-label">Sujet *</label>
+      <select name="contact[subject]" class="form-control" required>
+        <option value="">Sélectionner un sujet</option>
+        <option value="devis">Demander un devis</option>
+        <option value="support">Support technique</option>
+        <option value="partnership">Partenariat</option>
+        <option value="other">Autre</option>
+      </select>
+    </div>
+    
+    <div class="form-group">
+      <label class="form-label">Message *</label>
+      <textarea name="contact[body]" class="form-control" required></textarea>
+    </div>
+    
+    <div class="form-check">
+      <input type="checkbox" id="terms" name="contact[terms]" class="form-control" required>
+      <label for="terms" class="form-label">
+        J'accepte les conditions d'utilisation et la politique de confidentialité
+      </label>
+    </div>
+    
+    <button type="submit" class="btn btn--primary btn--full" style="margin-top: 20px;">
+      Envoyer le message
+    </button>
+  </form>
+</section>
+
+<!-- ALERTS / NOTIFICATIONS -->
+<div class="alert alert--success">
+  ✓ Votre message a été envoyé avec succès! Nous vous répondrons rapidement.
+</div>
+
+<div class="alert alert--error">
+  ✗ Une erreur s'est produite. Veuillez réessayer plus tard.
+</div>
+
+<div class="alert alert--warning">
+  ⚠ Stock limité - Seulement 3 unités restantes
+</div>
+
+<!-- ================================================================ -->
+<!-- FIN DES EXEMPLES -->
+<!-- ================================================================ -->

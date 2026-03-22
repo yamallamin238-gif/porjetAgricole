@@ -1,0 +1,408 @@
+// ============================================================================
+// Styles des sections modernes
+// ============================================================================
+
+@import '../base/variables';
+@import '../base/mixins';
+
+// Section hero/slideshow
+.section-hero {
+  position: relative;
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  @include gradient($color-primary, $color-secondary);
+  color: $color-white;
+  text-align: center;
+  overflow: hidden;
+  
+  @media (max-width: $breakpoint-md) {
+    min-height: 400px;
+  }
+  
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="1200" height="600" fill="url(%23grid)" /></svg>');
+    opacity: 0.5;
+  }
+  
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+    @include container-padding();
+    
+    h1 {
+      color: $color-white;
+      font-size: $font-size-4xl;
+      margin-bottom: $spacing-lg;
+      font-weight: 700;
+      @include fade-in();
+      
+      @media (max-width: $breakpoint-md) {
+        font-size: $font-size-2xl;
+      }
+    }
+    
+    p {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: $font-size-lg;
+      margin-bottom: $spacing-xl;
+      @include fade-in($transition-slow);
+      
+      @media (max-width: $breakpoint-md) {
+        font-size: $font-size-base;
+      }
+    }
+    
+    .cta-buttons {
+      display: flex;
+      gap: $spacing-md;
+      justify-content: center;
+      flex-wrap: wrap;
+      
+      .btn {
+        @include fade-in(350ms);
+      }
+    }
+  }
+  
+  &--image {
+    background-size: cover;
+    background-position: center;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.1));
+      z-index: 0;
+    }
+  }
+}
+
+// Section featured products
+.section-featured-products {
+  padding: $spacing-3xl $spacing-md;
+  
+  @media (min-width: $breakpoint-md) {
+    padding: $spacing-3xl $spacing-lg;
+  }
+  
+  .section-header {
+    text-align: center;
+    margin-bottom: $spacing-2xl;
+    
+    h2 {
+      margin-bottom: $spacing-md;
+    }
+    
+    .section-subtitle {
+      color: $color-gray;
+      font-size: $font-size-lg;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+  }
+}
+
+// Section featured collections
+.section-featured-collections {
+  padding: $spacing-3xl $spacing-md;
+  background-color: $color-very-light-gray;
+  
+  @media (min-width: $breakpoint-md) {
+    padding: $spacing-3xl $spacing-lg;
+  }
+  
+  .section-header {
+    text-align: center;
+    margin-bottom: $spacing-2xl;
+    
+    h2 {
+      margin-bottom: $spacing-md;
+    }
+  }
+  
+  .collections-grid {
+    @include responsive-grid(280px, $spacing-lg);
+  }
+  
+  .collection-card {
+    position: relative;
+    border-radius: $radius-lg;
+    overflow: hidden;
+    height: 300px;
+    cursor: pointer;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba($color-primary, 0.3), rgba($color-secondary, 0.3));
+      z-index: 1;
+      @include transition();
+    }
+    
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      @include transition();
+    }
+    
+    &:hover {
+      img {
+        transform: scale(1.1);
+      }
+      
+      &::before {
+        background: linear-gradient(135deg, rgba($color-primary, 0.5), rgba($color-secondary, 0.5));
+      }
+      
+      .collection-info {
+        opacity: 1;
+      }
+    }
+    
+    .collection-info {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      color: $color-white;
+      opacity: 0;
+      @include transition();
+      text-align: center;
+      
+      h3 {
+        color: $color-white;
+        margin-bottom: $spacing-md;
+      }
+      
+      .btn {
+        margin-top: $spacing-md;
+      }
+    }
+  }
+}
+
+// Section testimonials
+.section-testimonials {
+  padding: $spacing-3xl $spacing-md;
+  
+  @media (min-width: $breakpoint-md) {
+    padding: $spacing-3xl $spacing-lg;
+  }
+  
+  .section-header {
+    text-align: center;
+    margin-bottom: $spacing-2xl;
+  }
+  
+  .testimonials-grid {
+    @include responsive-grid(300px, $spacing-lg);
+  }
+  
+  .testimonial-card {
+    background-color: $color-white;
+    padding: $spacing-lg;
+    border-radius: $radius-lg;
+    box-shadow: $shadow-sm;
+    @include transition();
+    display: flex;
+    flex-direction: column;
+    
+    &:hover {
+      box-shadow: $shadow-lg;
+      transform: translateY(-8px);
+    }
+    
+    .testimonial-stars {
+      display: flex;
+      gap: 4px;
+      margin-bottom: $spacing-md;
+      color: $color-warning;
+    }
+    
+    .testimonial-text {
+      color: $color-gray;
+      margin-bottom: $spacing-md;
+      flex: 1;
+      line-height: $line-height-relaxed;
+      font-style: italic;
+      
+      &::before,
+      &::after {
+        content: '"';
+        color: $color-primary;
+        font-weight: $font-weight-bold;
+      }
+    }
+    
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: $spacing-md;
+      
+      .author-avatar {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background-color: $color-primary-light;
+        object-fit: cover;
+      }
+      
+      .author-info {
+        
+        .author-name {
+          font-weight: $font-weight-bold;
+          color: $color-dark;
+        }
+        
+        .author-role {
+          font-size: $font-size-sm;
+          color: $color-gray;
+        }
+      }
+    }
+  }
+}
+
+// Section CTA
+.section-cta {
+  padding: $spacing-2xl $spacing-md;
+  @include gradient($color-primary, $color-primary-dark);
+  color: $color-white;
+  border-radius: $radius-lg;
+  text-align: center;
+  margin: $spacing-3xl $spacing-md;
+  
+  @media (min-width: $breakpoint-md) {
+    margin: $spacing-3xl auto;
+    max-width: 800px;
+  }
+  
+  h2 {
+    color: $color-white;
+    margin-bottom: $spacing-md;
+  }
+  
+  p {
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: $spacing-xl;
+  }
+  
+  .btn {
+    background-color: $color-white;
+    color: $color-primary;
+    
+    &:hover {
+      background-color: $color-primary-light;
+    }
+  }
+}
+
+// Section features
+.section-features {
+  padding: $spacing-3xl $spacing-md;
+  background-color: $color-very-light-gray;
+  
+  @media (min-width: $breakpoint-md) {
+    padding: $spacing-3xl $spacing-lg;
+  }
+  
+  .features-grid {
+    @include responsive-grid(250px, $spacing-lg);
+  }
+  
+  .feature-card {
+    background-color: $color-white;
+    padding: $spacing-lg;
+    border-radius: $radius-lg;
+    text-align: center;
+    @include transition();
+    
+    &:hover {
+      box-shadow: $shadow-md;
+      transform: translateY(-4px);
+    }
+    
+    .feature-icon {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto $spacing-md;
+      @include flex-center;
+      background-color: $color-primary-light;
+      border-radius: 50%;
+      font-size: $font-size-2xl;
+      color: $color-primary;
+    }
+    
+    h3 {
+      font-size: $font-size-lg;
+      margin-bottom: $spacing-sm;
+    }
+    
+    p {
+      color: $color-gray;
+      font-size: $font-size-sm;
+    }
+  }
+}
+
+// Slideshow
+.slideshow {
+  position: relative;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  
+  .swiper {
+    width: 100%;
+    height: 100%;
+  }
+  
+  .swiper-slide {
+    position: relative;
+    overflow: hidden;
+    
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+  
+  .swiper-button-prev,
+  .swiper-button-next {
+    width: 50px;
+    height: 50px;
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    color: $color-primary;
+    @include transition();
+    
+    &:hover {
+      background-color: $color-white;
+    }
+    
+    &::after {
+      font-size: $font-size-lg;
+      font-weight: $font-weight-bold;
+    }
+  }
+  
+  .swiper-pagination-bullet {
+    background-color: rgba(255, 255, 255, 0.5);
+    
+    &.swiper-pagination-bullet-active {
+      background-color: $color-primary;
+    }
+  }
+}

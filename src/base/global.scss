@@ -1,0 +1,214 @@
+// ============================================================================
+// Styles globaux de base
+// ============================================================================
+
+@import './variables';
+@import './mixins';
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: $font-size-base;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: $font-family-base;
+  font-size: $font-size-base;
+  line-height: $line-height-normal;
+  color: $color-dark;
+  background-color: $color-white;
+  @include transition(background-color);
+}
+
+// Headings avec typographie moderne
+h1, h2, h3, h4, h5, h6 {
+  font-family: $font-family-heading;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-tight;
+  margin-bottom: $spacing-md;
+  color: $color-dark;
+}
+
+h1 {
+  font-size: $font-size-4xl;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+h2 {
+  font-size: $font-size-3xl;
+  font-weight: 700;
+}
+
+h3 {
+  font-size: $font-size-2xl;
+  font-weight: 600;
+}
+
+h4 {
+  font-size: $font-size-xl;
+  font-weight: 600;
+}
+
+h5 {
+  font-size: $font-size-lg;
+  font-weight: 600;
+}
+
+h6 {
+  font-size: $font-size-base;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+// Paragraphes
+p {
+  margin-bottom: $spacing-md;
+  color: $color-dark-gray;
+  
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+// Liens
+a {
+  color: $color-primary;
+  text-decoration: none;
+  @include transition(color);
+  
+  &:hover {
+    color: $color-primary-dark;
+    text-decoration: underline;
+  }
+  
+  &:focus-visible {
+    @include focus-ring($color-primary);
+  }
+}
+
+// Listes
+ul, ol {
+  margin-bottom: $spacing-md;
+  margin-left: $spacing-lg;
+  
+  li {
+    margin-bottom: $spacing-sm;
+  }
+}
+
+// Code
+code {
+  font-family: $font-family-mono;
+  background-color: $color-very-light-gray;
+  padding: 2px 6px;
+  border-radius: $radius-sm;
+  color: $color-danger;
+  font-size: 0.9em;
+}
+
+pre {
+  background-color: $color-dark;
+  color: $color-white;
+  padding: $spacing-md;
+  border-radius: $radius-md;
+  overflow-x: auto;
+  margin-bottom: $spacing-md;
+  
+  code {
+    background-color: transparent;
+    color: inherit;
+    padding: 0;
+  }
+}
+
+// Images
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+// Tables
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: $spacing-md;
+  
+  th {
+    background-color: $color-primary-light;
+    color: $color-primary-dark;
+    padding: $spacing-md;
+    text-align: left;
+    font-weight: $font-weight-semibold;
+  }
+  
+  td {
+    padding: $spacing-md;
+    border-bottom: $border-width solid $border-color;
+  }
+  
+  tr:hover {
+    background-color: $color-very-light-gray;
+  }
+}
+
+// Blockquotes
+blockquote {
+  border-left: 4px solid $color-primary;
+  padding-left: $spacing-md;
+  margin-bottom: $spacing-md;
+  color: $color-gray;
+  font-style: italic;
+}
+
+// Horizontal rule
+hr {
+  border: none;
+  border-top: $border-width solid $border-color;
+  margin: $spacing-lg 0;
+}
+
+// Container
+.container {
+  @include container-padding();
+}
+
+// Sections avec padding
+.section {
+  padding: $spacing-2xl $spacing-md;
+  
+  @media (min-width: $breakpoint-md) {
+    padding: $spacing-3xl $spacing-lg;
+  }
+}
+
+// Section alternée
+.section--alternate {
+  background-color: $color-very-light-gray;
+}
+
+// Scrollbar personnalisée
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: $color-very-light-gray;
+}
+
+::-webkit-scrollbar-thumb {
+  background: $color-primary;
+  border-radius: $radius-full;
+  
+  &:hover {
+    background: $color-primary-dark;
+  }
+}

@@ -1,0 +1,99 @@
+// ============================================================================
+// Variables modernes pour thème agricole IoT
+// ============================================================================
+
+// Palette de couleurs - Technologie & Nature
+$color-primary: #10b981;               // Vert technologique principal
+$color-primary-dark: #059669;          // Vert foncé pour hover
+$color-primary-light: #d1fae5;         // Vert clair pour backgrounds
+$color-primary-accent: #34d399;        // Vert accent
+
+$color-secondary: #0ea5e9;             // Bleu ciel (données/technologie)
+$color-secondary-dark: #0284c7;        // Bleu foncé
+$color-secondary-light: #e0f2fe;       // Bleu clair
+
+$color-dark: #1f2937;                  // Gris très foncé (quasi noir)
+$color-dark-gray: #374151;             // Gris foncé
+$color-gray: #9ca3af;                  // Gris moyen
+$color-light-gray: #e5e7eb;            // Gris clair
+$color-very-light-gray: #f9fafb;       // Gris très clair
+
+$color-white: #ffffff;
+$color-success: #10b981;
+$color-warning: #f59e0b;
+$color-danger: #ef4444;
+
+// Typographie
+$font-family-base: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+$font-family-heading: 'Montserrat', sans-serif;
+$font-family-mono: 'Fira Code', monospace;
+
+$font-size-base: 16px;
+$font-size-sm: 14px;
+$font-size-xs: 12px;
+$font-size-lg: 18px;
+$font-size-xl: 20px;
+$font-size-2xl: 24px;
+$font-size-3xl: 32px;
+$font-size-4xl: 40px;
+
+$font-weight-light: 300;
+$font-weight-normal: 400;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+$line-height-tight: 1.2;
+$line-height-normal: 1.5;
+$line-height-relaxed: 1.75;
+
+// Espacement
+$spacing-xs: 4px;
+$spacing-sm: 8px;
+$spacing-md: 16px;
+$spacing-lg: 24px;
+$spacing-xl: 32px;
+$spacing-2xl: 48px;
+$spacing-3xl: 64px;
+
+// Ombres
+$shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+$shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+$shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+$shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+$shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+
+// Transitions & Animations
+$transition-fast: 150ms ease-in-out;
+$transition-base: 250ms ease-in-out;
+$transition-slow: 350ms ease-in-out;
+
+// Radius
+$radius-sm: 4px;
+$radius-md: 8px;
+$radius-lg: 12px;
+$radius-xl: 16px;
+$radius-full: 9999px;
+
+// Breakpoints
+$breakpoint-xs: 0;
+$breakpoint-sm: 576px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 992px;
+$breakpoint-xl: 1200px;
+$breakpoint-2xl: 1400px;
+
+// Z-index
+$z-navbar: 1000;
+$z-modal: 1050;
+$z-dropdown: 1000;
+$z-sticky: 900;
+$z-fixed: 1030;
+
+// Épaisseurs de bordure
+$border-width: 1px;
+$border-width-2: 2px;
+$border-width-4: 4px;
+
+// Couleur des bordures
+$border-color: $color-light-gray;
+$border-color-dark: $color-dark-gray;

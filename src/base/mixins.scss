@@ -1,0 +1,192 @@
+// ============================================================================
+// Mixins pour animations et transitions modernes
+// ============================================================================
+
+// Transition basique
+@mixin transition($properties: all, $duration: $transition-base, $timing: ease-in-out) {
+  transition: $properties $duration $timing;
+}
+
+// Animation de fade
+@mixin fade-in($duration: $transition-base) {
+  animation: fade-in $duration ease-in-out forwards;
+  
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+// Animation de slide
+@mixin slide-in($direction: left, $distance: 20px, $duration: $transition-base) {
+  @if $direction == left {
+    animation: slide-in-left $duration ease-out forwards;
+    @keyframes slide-in-left {
+      from {
+        opacity: 0;
+        transform: translateX(-$distance);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+  }
+  @if $direction == right {
+    animation: slide-in-right $duration ease-out forwards;
+    @keyframes slide-in-right {
+      from {
+        opacity: 0;
+        transform: translateX($distance);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+  }
+  @if $direction == up {
+    animation: slide-in-up $duration ease-out forwards;
+    @keyframes slide-in-up {
+      from {
+        opacity: 0;
+        transform: translateY($distance);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  }
+  @if $direction == down {
+    animation: slide-in-down $duration ease-out forwards;
+    @keyframes slide-in-down {
+      from {
+        opacity: 0;
+        transform: translateY(-$distance);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  }
+}
+
+// Hover avec lift effect
+@mixin hover-lift($distance: 4px, $shadow: $shadow-lg) {
+  @include transition(box-shadow transform);
+  
+  &:hover {
+    transform: translateY(-#{$distance});
+    box-shadow: $shadow;
+  }
+}
+
+// Focus ring moderne
+@mixin focus-ring($color: $color-primary, $width: 3px, $offset: 2px) {
+  outline: $width solid $color;
+  outline-offset: $offset;
+}
+
+// Gradient moderne
+@mixin gradient($start-color, $end-color, $direction: 135deg) {
+  background: linear-gradient($direction, $start-color, $end-color);
+}
+
+// Blur background
+@mixin blur-bg($blur: 10px, $opacity: 0.8) {
+  -webkit-backdrop-filter: blur($blur);
+  backdrop-filter: blur($blur);
+  background-color: rgba(255, 255, 255, $opacity);
+}
+
+// Skeleton loading animation
+@mixin skeleton-loading {
+  animation: skeleton-loading 1.5s infinite;
+  background: linear-gradient(
+    90deg,
+    $color-light-gray 0%,
+    $color-very-light-gray 50%,
+    $color-light-gray 100%
+  );
+  background-size: 200% 100%;
+  
+  @keyframes skeleton-loading {
+    0% {
+      background-position: 200% 0;
+    }
+    100% {
+      background-position: -200% 0;
+    }
+  }
+}
+
+// Pulse animation
+@mixin pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  
+  @keyframes pulse {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.5;
+    }
+  }
+}
+
+// Responsive grid with auto-fit
+@mixin responsive-grid($min-width: 250px, $gap: $spacing-md) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax($min-width, 1fr));
+  gap: $gap;
+}
+
+// Flex center
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// Truncate text
+@mixin truncate-lines($lines: 1) {
+  @if $lines == 1 {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  } @else {
+    display: -webkit-box;
+    -webkit-line-clamp: $lines;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+// Glass morphism effect
+@mixin glass-effect {
+  background: rgba(255, 255, 255, 0.7);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 32px 0 rgba(16, 185, 129, 0.1);
+}
+
+// Container max-width avec padding
+@mixin container-padding($max-width: 1200px) {
+  max-width: $max-width;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: $spacing-md;
+  padding-right: $spacing-md;
+  
+  @media (min-width: $breakpoint-md) {
+    padding-left: $spacing-lg;
+    padding-right: $spacing-lg;
+  }
+}

@@ -1,0 +1,353 @@
+// ============================================================================
+// Styles des cartes produits modernes
+// ============================================================================
+
+@import '../base/variables';
+@import '../base/mixins';
+
+// Container de produits
+.products-grid {
+  @include responsive-grid(250px, $spacing-lg);
+  margin-bottom: $spacing-2xl;
+}
+
+// Carte produit individuelle
+.product-card {
+  background-color: $color-white;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  box-shadow: $shadow-sm;
+  @include transition();
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  
+  &:hover {
+    box-shadow: $shadow-lg;
+    @include transition(transform);
+    transform: translateY(-8px);
+  }
+}
+
+// Section image du produit
+.product-card__image {
+  position: relative;
+  overflow: hidden;
+  background-color: $color-very-light-gray;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    @include transition();
+  }
+  
+  .product-card:hover & img {
+    transform: scale(1.08);
+  }
+  
+  // Badge pour soldes/nouveau
+  .product-badge {
+    position: absolute;
+    top: $spacing-md;
+    right: $spacing-md;
+    z-index: 10;
+    background-color: $color-danger;
+    color: $color-white;
+    padding: $spacing-sm $spacing-md;
+    border-radius: $radius-full;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    
+    &--new {
+      background-color: $color-primary;
+    }
+    
+    &--sale {
+      background-color: $color-warning;
+    }
+  }
+  
+  // Overlay avec boutons
+  .product-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    @include transition();
+    gap: $spacing-md;
+    
+    .product-card:hover & {
+      opacity: 1;
+    }
+  }
+}
+
+// Contenu de la carte
+.product-card__content {
+  padding: $spacing-lg;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+// Titre du produit
+.product-card__title {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-dark;
+  margin-bottom: $spacing-sm;
+  @include truncate-lines(2);
+  
+  a {
+    color: inherit;
+    @include transition();
+    
+    &:hover {
+      color: $color-primary;
+    }
+  }
+}
+
+// Catégorie du produit
+.product-card__category {
+  font-size: $font-size-xs;
+  color: $color-gray;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: $spacing-md;
+  font-weight: $font-weight-semibold;
+}
+
+// Description courte
+.product-card__description {
+  font-size: $font-size-sm;
+  color: $color-gray;
+  margin-bottom: $spacing-md;
+  @include truncate-lines(2);
+}
+
+// Rating
+.product-card__rating {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-md;
+  font-size: $font-size-sm;
+  
+  .stars {
+    display: flex;
+    gap: 2px;
+    
+    .star {
+      color: $color-warning;
+      
+      &--empty {
+        color: $color-light-gray;
+      }
+    }
+  }
+  
+  .rating-count {
+    color: $color-gray;
+    font-size: $font-size-xs;
+  }
+}
+
+// Prix
+.product-card__price {
+  margin-top: auto;
+  margin-bottom: $spacing-md;
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  
+  .price-current {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+    color: $color-primary;
+  }
+  
+  .price-original {
+    font-size: $font-size-sm;
+    color: $color-gray;
+    text-decoration: line-through;
+  }
+  
+  .price-discount {
+    font-size: $font-size-xs;
+    background-color: $color-danger;
+    color: $color-white;
+    padding: 2px 6px;
+    border-radius: $radius-sm;
+    font-weight: $font-weight-bold;
+  }
+}
+
+// Stock status
+.product-card__stock {
+  font-size: $font-size-sm;
+  margin-bottom: $spacing-md;
+  
+  &.in-stock {
+    color: $color-success;
+    font-weight: $font-weight-semibold;
+  }
+  
+  &.out-stock {
+    color: $color-danger;
+  }
+}
+
+// Boutons d'action
+.product-card__actions {
+  display: flex;
+  gap: $spacing-sm;
+  
+  .btn {
+    flex: 1;
+    
+    &--add-cart {
+      flex: 2;
+    }
+  }
+}
+
+// Variantes de produits
+.product-card__variants {
+  display: flex;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-md;
+  flex-wrap: wrap;
+  
+  .variant {
+    width: 32px;
+    height: 32px;
+    border-radius: $radius-md;
+    cursor: pointer;
+    border: 2px solid $border-color;
+    @include transition();
+    background-size: cover;
+    background-position: center;
+    
+    &:hover, &.active {
+      border-color: $color-primary;
+    }
+  }
+}
+
+// État de chargement
+.product-card--skeleton {
+  .product-card__image {
+    @include skeleton-loading();
+  }
+  
+  .product-card__title {
+    height: 20px;
+    background-color: $color-light-gray;
+    @include skeleton-loading();
+    background-size: 200% 100%;
+  }
+  
+  .product-card__price {
+    height: 24px;
+    background-color: $color-light-gray;
+    @include skeleton-loading();
+    background-size: 200% 100%;
+  }
+}
+
+// Wishlist button
+.product-card__wishlist {
+  position: absolute;
+  top: $spacing-md;
+  left: $spacing-md;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: $color-white;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: $shadow-sm;
+  @include transition();
+  z-index: 5;
+  
+  &:hover {
+    background-color: $color-primary;
+    color: $color-white;
+  }
+  
+  &.is-wishlisted {
+    background-color: $color-primary;
+    color: $color-white;
+  }
+}
+
+// Quick view button
+.product-card__quick-view {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  padding: $spacing-md;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+  transform: translateY(100%);
+  @include transition();
+  
+  .product-card:hover & {
+    transform: translateY(0);
+  }
+}
+
+// Comparaison de produits
+.products-comparison {
+  overflow-x: auto;
+  
+  .comparison-table {
+    min-width: 100%;
+    border-collapse: collapse;
+    
+    td, th {
+      padding: $spacing-md;
+      border: $border-width solid $border-color;
+      text-align: left;
+    }
+    
+    th {
+      background-color: $color-primary-light;
+      font-weight: $font-weight-bold;
+    }
+    
+    td {
+      &.comparison-active {
+        background-color: $color-primary-light;
+        font-weight: $font-weight-semibold;
+        color: $color-primary-dark;
+      }
+    }
+  }
+}
+
+// Responsive
+@media (max-width: $breakpoint-md) {
+  .products-grid {
+    @include responsive-grid(200px, $spacing-md);
+  }
+  
+  .product-card__content {
+    padding: $spacing-md;
+  }
+}

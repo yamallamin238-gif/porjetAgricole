@@ -1,5 +1,37 @@
-@import 'base';
-@import 'layout';
-@import 'snippets';
-@import 'sections';
-@import 'templates';
+// ============================================================================
+// Thème Shopify Moderne - Électronique Agricole
+// ============================================================================
+
+// Base - Variables, mixins, styles globaux
+@import 'base/variables';
+@import 'base/mixins';
+@import 'base/global';
+
+// Layout - En-tête, navigation, footer
+@import 'layout/header';
+@import 'layout/theme';
+@import 'layout/password';
+
+// Snippets - Composants réutilisables
+@import 'snippets/buttons';
+@import 'snippets/product-items';
+@import 'snippets/forms-modals';
+@import 'snippets/footer';
+@import 'snippets/page-header';
+@import 'snippets/article-item';
+@import 'snippets/collection-item';
+@import 'snippets/featured-slider';
+@import 'snippets/address-form';
+
+// Sections - Sections principales
+@import 'sections/slideshow';
+@import 'sections/index';
+
+// Templates - Pages spécifiques
+@import 'templates/product';
+@import 'templates/collection';
+@import 'templates/article';
+@import 'templates/search';
+
+// Vendor - Surcharges Bootstrap et libraries externes
+@import 'vendor/index';
